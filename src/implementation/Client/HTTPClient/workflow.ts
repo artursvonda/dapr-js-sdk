@@ -37,11 +37,9 @@ export default class HTTPClientWorkflow implements IClientWorkflow {
     }
 
     try {
-      const result = await this.client.executeWithApiVersion(
-        "v1.0-beta1",
-        `/workflows/dapr/${instanceID}`,
-        { method: "GET" },
-      );
+      const result = await this.client.executeWithApiVersion("v1.0-beta1", `/workflows/dapr/${instanceID}`, {
+        method: "GET",
+      });
 
       if (typeof result === "string") {
         throw new Error(`Error getting workflow instance: ${result}`);
@@ -89,15 +87,11 @@ export default class HTTPClientWorkflow implements IClientWorkflow {
     }
 
     try {
-      await this.client.executeWithApiVersion(
-        "v1.0-beta1",
-        `/workflows/dapr/${workflowName}/start?${queryParams}`,
-        {
-          method: "POST",
-          body: input,
-          headers,
-        },
-      );
+      await this.client.executeWithApiVersion("v1.0-beta1", `/workflows/dapr/${workflowName}/start?${queryParams}`, {
+        method: "POST",
+        body: input,
+        headers,
+      });
 
       return instanceId;
     } catch (e: any) {
@@ -128,15 +122,11 @@ export default class HTTPClientWorkflow implements IClientWorkflow {
     }
 
     try {
-      await this.client.executeWithApiVersion(
-        "v1.0-beta1",
-        `/workflows/dapr/${instanceId}/raiseEvent/${eventName}`,
-        {
-          method: "POST",
-          body: eventData,
-          headers,
-        },
-      );
+      await this.client.executeWithApiVersion("v1.0-beta1", `/workflows/dapr/${instanceId}/raiseEvent/${eventName}`, {
+        method: "POST",
+        body: eventData,
+        headers,
+      });
     } catch (e: any) {
       this.logger.error(`Error raising event on workflow instance: ${e.message}`);
       throw e;

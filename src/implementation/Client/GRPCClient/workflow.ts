@@ -27,11 +27,7 @@ export default class GRPCClientWorkflow implements IClientWorkflow {
     throw new GRPCNotSupportedError();
   }
 
-  start(
-    _workflowName: string,
-    _input?: any,
-    _instanceId?: string | undefined
-  ): Promise<string> {
+  start(_workflowName: string, _input?: any, _instanceId?: string | undefined): Promise<string> {
     throw new GRPCNotSupportedError();
   }
 
